@@ -83,6 +83,13 @@ impl UHIDDevice<File> {
         handle.write_all(&event)?;
         Ok(UHIDDevice { handle })
     }
+
+    pub fn create_from_file(params: CreateParams, mut handle: File) -> io::Result<UHIDDevice<File>> {
+        let event: [u8; UHID_EVENT_SIZE] = InputEvent::Create(params).into();
+        handle.write_all(&event)?;
+
+        Ok(UHIDDevice { handle })
+    }
 }
 
 impl<T: Read + Write + AsFd> AsFd for UHIDDevice<T> {
